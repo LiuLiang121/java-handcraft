@@ -15,6 +15,8 @@ public class StreamExercises {
         q6();
         q7();
         q8();
+        q9();
+        q10();
 
 
 
@@ -62,7 +64,7 @@ public class StreamExercises {
                         Student::getClassName,
                         Collectors.averagingDouble(Student::getScore)
                 ));
-        System.out.println(map);
+        map.forEach((k, v) -> System.out.printf("%s 平均分 %.2f%n", k, v));
 
     }
     static void q6() {
@@ -92,6 +94,29 @@ public class StreamExercises {
                 .collect(Collectors.toList());
 
         System.out.println(classes);
+    }
+
+    static void q9() {
+        List<Student> list = Data.students();
+        List<Student> sorted = list.stream()
+                .sorted(Comparator.comparingInt(Student::getScore).reversed())
+                .limit(3)
+                .collect(Collectors.toList());
+
+        System.out.println(sorted);
+    }
+    static void q10() {
+        List<Student> list = Data.students();
+
+        IntSummaryStatistics stat = list.stream()
+                .mapToInt(Student::getScore)   // 变成整数流
+                .summaryStatistics();           // 一次性统计
+
+        System.out.println("人数: " + stat.getCount());
+        System.out.println("总分: " + stat.getSum());
+        System.out.println("平均: " + String.format("%.2f", stat.getAverage()));
+        System.out.println("最高: " + stat.getMax());
+        System.out.println("最低: " + stat.getMin());
     }
 
 }
